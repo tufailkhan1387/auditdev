@@ -26,7 +26,7 @@ env:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
@@ -65,7 +65,23 @@ jobs:
             IdentityFile ~/.ssh/deploy_key
             IdentitiesOnly yes
             StrictHostKeyChecking yes
+            ConnectTimeout 20
+            ServerAliveInterval 15
+            ControlMaster auto
+            ControlPath ~/.ssh/cm-%C
+            ControlPersist 10m
           CFG
+
+      # The server sometimes does not answer GitHub for a few minutes
+      - name: Connect to server
+        run: |
+          for i in $(seq 1 10); do
+            if ssh server true; then echo "Connected"; exit 0; fi
+            echo "Attempt $i failed, trying again in 30s"
+            sleep 30
+          done
+          echo "::error::Could not connect to the server on SSH port 22. Re-run this job later."
+          exit 1
 
       - name: Check server
         run: |
