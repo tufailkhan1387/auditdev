@@ -1,0 +1,57 @@
+# Dependencies
+node_modules/
+Frontend/node_modules/
+Backend/node_modules/
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+Backend/.env
+
+# Build outputs
+Frontend/dist/
+Frontend/build/
+Backend/dist/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Database
+*.sql.bak
+*.db
+*.sqlite
+
+
+# Private data: never commit
+*.env
+*.zip
+*password_backup*
+Backend/uploads/*
+backups/
+deploy/
+limiria_employee*.sql
+latest db.sql
+wrong_shop_unchanged.csv
+.claude/settings.local.json
+
+# Old copies
+Frontend/src_old/
+Backend/_nul
+fix_staff_missing_user_id.sql

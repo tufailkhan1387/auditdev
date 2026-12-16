@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>My Profile</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,sans-serif;background:#f8fafc;padding:24px}
+      .card{max-width:520px;margin:40px auto;background:#fff;border-radius:16px;border:1px solid #e5e7eb;box-shadow:0 10px 25px rgba(0,0,0,.05);padding:24px}
+      .row{display:flex;gap:8px;margin:8px 0}
+      .label{min-width:120px;color:#334155}
+      form{margin-top:16px}
+      button{padding:10px 14px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-weight:600}
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h2 style="margin-top:0;margin-bottom:16px;">My Profile</h2>
+      <div class="row"><div class="label">Name:</div><div><%= user.username %></div></div>
+      <div class="row"><div class="label">Email:</div><div><%= user.email %></div></div>
+      <div class="row"><div class="label">Role:</div><div><%= user.role_name || 'User' %></div></div>
+      <form method="post" action="/logout">
+        <button type="submit">Logout</button>
+        <a href="/login" style="margin-left:10px;text-decoration:none;color:#2563eb;">Login as different user</a>
+      </form>
+    </div>
+  </body>
+</html>
+

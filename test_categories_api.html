@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Categories API</title>
+</head>
+<body>
+    <h1>Categories API Test</h1>
+    <button onclick="testAPI()">Test API</button>
+    <div id="result"></div>
+
+    <script>
+        async function testAPI() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = 'Testing...';
+            
+            try {
+                // Test direct API call
+                const response = await fetch('http://localhost:5000/api/categories');
+                const data = await response.json();
+                
+                resultDiv.innerHTML = `
+                    <h2>Direct API Call:</h2>
+                    <p>Status: ${response.status}</p>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `<p style="color: red;">Error: ${error.message}</p>`;
+            }
+            
+            try {
+                // Test via proxy
+                const proxyResponse = await fetch('/api/categories');
+                const proxyData = await proxyResponse.json();
+                
+                resultDiv.innerHTML += `
+                    <h2>Via Proxy:</h2>
+                    <p>Status: ${proxyResponse.status}</p>
+                    <pre>${JSON.stringify(proxyData, null, 2)}</pre>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML += `<p style="color: red;">Proxy Error: ${error.message}</p>`;
+            }
+        }
+    </script>
+</body>
+</html>
+

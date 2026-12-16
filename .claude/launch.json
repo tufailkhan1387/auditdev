@@ -1,0 +1,18 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "backend",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["Backend/server.js"],
+      "port": 3042
+    },
+    {
+      "name": "frontend",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "Frontend", "run", "dev", "--", "--port", "3006", "--strictPort"],
+      "port": 3006,
+      "autoPort": false
+    }
+  ]
+}

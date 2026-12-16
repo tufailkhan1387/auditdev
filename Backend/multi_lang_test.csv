@@ -1,0 +1,5 @@
+category_id,subcategory_id,level,points,task_details
+3,1,1,10,English Task: Check the system stability
+3,1,1,15,French Task: Vérifier les lumières (àéç)
+3,1,1,20,Arabic Task: جدول متابعة وتحدث DDM
+3,1,1,25,Mixed Task: Checking DDM (جدول متابعة)

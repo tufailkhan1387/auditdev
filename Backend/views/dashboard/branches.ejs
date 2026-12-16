@@ -1,0 +1,36 @@
+<% layout('layouts/main') -%>
+<h2 style="margin-top:0;margin-bottom:12px;">Branches</h2>
+<%- include('../partials/messages', { error, success }) %>
+
+<% const role = String(user.role_name || '').toLowerCase(); %>
+<% if (role === 'super admin' || role === 'superadmin') { %>
+  <div class="card">
+    <h3 style="margin-top:0;">Create Branch</h3>
+    <form method="post" action="/branches">
+      <label>Name</label>
+      <input name="name" required />
+      <label>Address</label>
+      <input name="address" />
+      <label>Phone</label>
+      <input name="phone" />
+      <label>Email</label>
+      <input name="email" type="email" />
+      <div style="height:12px"></div>
+      <button class="btn" type="submit">Create</button>
+    </form>
+  </div>
+<% } %>
+
+<div style="height:16px"></div>
+<div class="card">
+  <h3 style="margin-top:0;">All Branches</h3>
+  <% if (!branches || branches.length === 0) { %>
+    <div>No branches yet.</div>
+  <% } else { %>
+    <ul>
+      <% branches.forEach(b => { %>
+        <li><strong><%= b.name %></strong> <small>(<%= b.email || '—' %>)</small></li>
+      <% }) %>
+    </ul>
+  <% } %>
+</div>

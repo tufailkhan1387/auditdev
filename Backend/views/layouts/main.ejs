@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,sans-serif;background:#f1f5f9;margin:0}
+      .layout{display:flex;min-height:100vh}
+      .sidebar{width:240px;background:#0f172a;color:white;padding:16px}
+      .content{flex:1;padding:24px}
+      .nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+      .btn{padding:8px 12px;border:0;border-radius:10px;background:#2563eb;color:#fff}
+      .link{color:#2563eb;text-decoration:none}
+      .card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:16px}
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <div class="sidebar">
+        <h3>Audit System</h3>
+        <ul style="list-style:none;padding:0;margin:0">
+          <li><a class="link" href="/profile" style="color:#fff">Profile</a></li>
+          <li><a class="link" href="/branches" style="color:#fff">Branches</a></li>
+        </ul>
+      </div>
+      <div class="content">
+        <div class="nav">
+          <div></div>
+          <form method="post" action="/logout"><button class="btn" type="submit">Logout</button></form>
+        </div>
+        <%- body %>
+      </div>
+    </div>
+  </body>
+</html>
