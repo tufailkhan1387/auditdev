@@ -1,14 +1,13 @@
 import axios from 'axios'
 import toast from 'react-hot-toast'
 
-// Use proxy in development (Vite proxies /api to http://localhost:3041)
-// In production, use full URL or set VITE_API_URL env variable
+// Use proxy in development (Vite proxies /api to http://localhost:3042)
+// In production the backend is served from /backend on the same domain (see public/.htaccess)
 const isLocal =
   typeof window !== 'undefined' &&
   (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
 
-// const API_BASE_URL = 'https://auditteam.toolkitpro.cloud/backend/api';
-const API_BASE_URL = isLocal ? '/api' : 'https://auditteam.toolkitpro.cloud/backend/api'
+const API_BASE_URL = isLocal ? '/api' : '/backend/api'
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -19,8 +18,7 @@ const api = axios.create({
 })
 
 // Backend base URL (without /api) for serving static files
-// const BACKEND_BASE_URL = 'https://auditteam.toolkitpro.cloud/backend'
-const BACKEND_BASE_URL = isLocal ? '' : 'https://auditteam.toolkitpro.cloud/backend'
+const BACKEND_BASE_URL = isLocal ? '' : '/backend'
 
 export const getImageUrl = (path) => {
   if (!path) return null

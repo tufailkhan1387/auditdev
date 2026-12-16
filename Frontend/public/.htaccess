@@ -1,0 +1,19 @@
+# /backend/* and /api/* go to the Node app (PM2 "auditdev-api", port 5342).
+# Everything else is the React app.
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  RewriteCond %{THE_REQUEST} \s/+backend(?:/([^\s?]*))?[\s?]
+  RewriteRule ^ http://127.0.0.1:5342/%1 [P,NE,L]
+
+  RewriteCond %{THE_REQUEST} \s/+(api/[^\s?]*)
+  RewriteRule ^ http://127.0.0.1:5342/%1 [P,NE,L]
+
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
