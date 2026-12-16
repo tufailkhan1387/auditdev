@@ -71,7 +71,7 @@ const LevelManagement = () => {
   }
 
   const deleteRole = async (role) => {
-    if (!window.confirm(`${role.name}: ${t('confirm_delete_role')}`)) return
+    if (!window.confirm(`${role.name}: ${t('confirm_delete_job_role')}`)) return
     try {
       await jobRolesService.delete(role.id)
       toast.success(t('role_deleted'))
